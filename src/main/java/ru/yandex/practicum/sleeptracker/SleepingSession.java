@@ -8,6 +8,8 @@ public class SleepingSession {
     private final LocalDateTime wakeUpTime;
     private final SleepQuality quality;
 
+    private static final int EXPECTED_PARTS_COUNT = 3;
+
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yy HH:mm");
 
     public SleepingSession(LocalDateTime sleepTime, LocalDateTime wakeUpTime, SleepQuality quality) {
@@ -31,7 +33,7 @@ public class SleepingSession {
     public static SleepingSession fromString(String line) {
         try {
             String[] parts = line.split(";");
-            if (parts.length != 3) {
+            if (parts.length != EXPECTED_PARTS_COUNT) {
                 throw new IllegalStateException("Не правильный формат строки");
             }
 

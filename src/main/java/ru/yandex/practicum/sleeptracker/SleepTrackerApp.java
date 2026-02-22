@@ -40,10 +40,11 @@ public class SleepTrackerApp {
 
     public static void main(String[] args) {
 
+        String filePath = args[0];
         SleepTrackerApp app = new SleepTrackerApp();
 
         try {
-            List<SleepingSession> sessions = app.loadSessions("src/main/resources/sleep_log.txt");
+            List<SleepingSession> sessions = app.loadSessions(filePath);
 
             app.analysisFunctions.stream()
                     .map(f -> f.apply(sessions))
